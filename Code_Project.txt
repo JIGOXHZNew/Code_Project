@@ -55,6 +55,7 @@ res/
     bg_gg_button.xml
     bg_gg_card.xml
     bg_gg_dialog.xml
+    bg_gg_file_icon.xml
     bg_gg_file.xml
     bg_gg_folder.xml
     bg_gg_input.xml
@@ -105,6 +106,7 @@ res/
     ic_gg_check.xml
     ic_gg_chevron.xml
     ic_gg_chip.xml
+    ic_gg_close.xml
     ic_gg_dir.xml
     ic_gg_file.xml
     ic_gg_folder.xml
@@ -2630,6 +2632,27 @@ File: res/drawable/bg_gg_dialog.xml
 </shape>
 
 ================
+File: res/drawable/bg_gg_file_icon.xml
+================
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#ff16161a" />
+            <stroke android:width="1.0dip" android:color="#fffe670b" />
+            <corners android:radius="12.0dip" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#ff241912" />
+            <stroke android:width="1.0dip" android:color="#ff26262e" />
+            <corners android:radius="12.0dip" />
+        </shape>
+    </item>
+</selector>
+
+================
 File: res/drawable/bg_gg_file.xml
 ================
 <?xml version="1.0" encoding="utf-8"?>
@@ -2892,6 +2915,23 @@ File: res/drawable/ic_gg_chip.xml
     android:width="16.0dip" android:height="16.0dip"
     android:viewportWidth="24.0" android:viewportHeight="24.0">
     <path android:fillColor="#ffffffff" android:pathData="M15,9H9v6h6V9zM13,13h-2v-2h2v2zM21,11V9h-2V7c0,-1.1 -0.9,-2 -2,-2h-2V3h-2v2h-2V3H9v2H7C5.9,5 5,5.9 5,7v2H3v2h2v2H3v2h2v2c0,1.1 0.9,2 2,2h2v2h2v-2h2v2h2v-2h2c1.1,0 2,-0.9 2,-2v-2h2v-2h-2v-2h2zM17,17H7V7h10v10z" />
+</vector>
+
+================
+File: res/drawable/ic_gg_close.xml
+================
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18.0dip"
+    android:height="18.0dip"
+    android:viewportWidth="24.0"
+    android:viewportHeight="24.0">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#ffffffff"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M5,5L19,19M19,5L5,19" />
 </vector>
 
 ================
@@ -4450,16 +4490,19 @@ File: res/layout/path_item.xml
     android:layout_height="wrap_content"
     android:layout_margin="0.0dip"
     android:background="@drawable/bg_gg_file"
-    android:padding="6.0dip"
+    android:paddingLeft="10.0dip"
+    android:paddingRight="10.0dip"
+    android:paddingTop="8.0dip"
+    android:paddingBottom="8.0dip"
     xmlns:android="http://schemas.android.com/apk/res/android">
     <android.fix.ImageView
         android:layout_gravity="center_vertical"
         android:id="@id/icon"
-        android:padding="9.0dip"
-        android:layout_width="36.0dip"
-        android:layout_height="36.0dip"
+        android:padding="8.0dip"
+        android:layout_width="34.0dip"
+        android:layout_height="34.0dip"
         android:layout_marginRight="10.0dip"
-        android:background="@drawable/bg_gg_accent_soft"
+        android:background="@drawable/bg_gg_file_icon"
         android:src="@drawable/ic_file_white_24dp" />
     <android.fix.LinearLayout
         android:orientation="vertical"
@@ -4477,22 +4520,28 @@ File: res/layout/path_item.xml
             android:text="some_name" />
         <android.fix.LinearLayout
             android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:layout_width="fill_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2.0dip">
             <android.fix.TextView
-                android:textAppearance="@style/SmallText"
+                android:textSize="12.0sp"
                 android:gravity="left"
-                android:layout_gravity="left"
                 android:id="@id/date"
                 android:textColor="#ff9a9aa6"
-                android:layout_width="0.0dip"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="2000-12-31 17:34:55"
-                android:layout_weight="1.0" />
+                android:text="2000-12-31" />
+            <TextView
+                android:tag="dot"
+                android:textSize="12.0sp"
+                android:textColor="#ff9a9aa6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" • " />
             <android.fix.TextView
-                android:textAppearance="@style/SmallText"
-                android:gravity="right"
-                android:layout_gravity="right"
+                android:textSize="12.0sp"
+                android:gravity="left"
                 android:id="@id/size"
                 android:textColor="#ff9a9aa6"
                 android:layout_width="wrap_content"
@@ -4520,7 +4569,10 @@ File: res/layout/path_selector.xml
     xmlns:android="http://schemas.android.com/apk/res/android">
     <android.fix.LinearLayout
         android:orientation="vertical"
-        android:padding="10.0dip"
+        android:paddingLeft="14.0dip"
+        android:paddingRight="14.0dip"
+        android:paddingTop="10.0dip"
+        android:paddingBottom="8.0dip"
         android:layout_width="fill_parent"
         android:layout_height="wrap_content">
         <android.fix.LinearLayout
@@ -4568,19 +4620,27 @@ File: res/layout/path_selector.xml
             android:textSize="12.0sp"
             android:textColor="#ff9a9aa6"
             android:background="@drawable/bg_gg_card"
-            android:padding="6.0dip"
+            android:paddingLeft="12.0dip"
+            android:paddingRight="12.0dip"
+            android:paddingTop="5.0dip"
+            android:paddingBottom="5.0dip"
             android:layout_marginTop="6.0dip"
+            android:singleLine="true"
+            android:ellipsize="middle"
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:text="/please/do/not.remove.this/if/you/do/not/want/pro/version" />
     </android.fix.LinearLayout>
+    <View
+        android:background="#ff26262e"
+        android:layout_width="fill_parent"
+        android:layout_height="1.0dip" />
     <android.fix.LinearLayout
         android:orientation="vertical"
         android:paddingRight="0.0dip"
         android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
-        android:minWidth="10000.0dip"
-        android:minHeight="10000.0dip">
+        android:layout_height="0.0dip"
+        android:layout_weight="1.0">
         <android.fix.TextView
             android:textAppearance="@style/MediumText"
             android:gravity="center"
@@ -4592,9 +4652,12 @@ File: res/layout/path_selector.xml
         <android.fix.ListView
             android:id="@id/files"
             android:divider="@android:color/transparent"
-android:dividerHeight="4.0dip"
-android:paddingLeft="10.0dip"
-android:paddingRight="10.0dip"
+            android:dividerHeight="6.0dip"
+            android:paddingLeft="14.0dip"
+            android:paddingRight="14.0dip"
+            android:paddingTop="8.0dip"
+            android:paddingBottom="8.0dip"
+            android:clipToPadding="false"
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
             android:fastScrollEnabled="true" />
@@ -5944,8 +6007,8 @@ File: res/layout/service_dialog.xml
         android:padding="10.0dip"
         android:layout_marginLeft="14.0dip"
         android:layout_marginRight="14.0dip"
-        android:layout_marginTop="4.0dip"
-        android:layout_marginBottom="4.0dip"
+        android:layout_marginTop="10.0dip"
+        android:layout_marginBottom="10.0dip"
         android:layout_gravity="center"
         android:layout_width="360.0dip"
         android:layout_height="fill_parent">
@@ -6092,10 +6155,11 @@ File: res/layout/service_dialog.xml
             <android.fix.ImageButtonView
                 android:layout_gravity="center"
                 android:id="@id/back_btn"
-                android:padding="6.0dip"
+                android:padding="0.0dip"
+                android:scaleType="center"
                 android:layout_width="32.0dip"
                 android:layout_height="32.0dip"
-                android:src="@drawable/ic_close_white_24dp"
+                android:src="@drawable/ic_gg_close"
                 android:background="@drawable/bg_gg_input"
                 android:layout_marginRight="0.0dip"
                 android:layout_weight="0.0" />
@@ -462521,7 +462585,7 @@ File: smali/android/ext/PathSelector$c.smali
 
     if-lez p3, :cond_8
 
-    const-string p3, "yyyy-MM-dd kk:mm:ss"
+    const-string p3, "yyyy-MM-dd"
 
     invoke-static {p3, v2, v3}, Landroid/text/format/DateFormat;->format(Ljava/lang/CharSequence;J)Ljava/lang/CharSequence;
 
@@ -600030,7 +600094,7 @@ File: smali/com/jigox/PickerRow.smali
 .end method
 
 .method public static bind(Landroid/view/View;Ljava/io/File;)V
-    .registers 9
+    .registers 10
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
     move-result-object v0
     move-object v6, p0
@@ -600048,7 +600112,7 @@ File: smali/com/jigox/PickerRow.smali
     goto :icon
     :file
     const-string v3, "ic_gg_file"
-    const-string v4, "bg_gg_accent_soft"
+    const-string v4, "bg_gg_file_icon"
     :icon
     const-string v5, "drawable"
     invoke-static {v0, v3, v5}, Lcom/jigox/PickerRow;->id(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
@@ -600065,6 +600129,47 @@ File: smali/com/jigox/PickerRow.smali
     move-result v3
     :state
     invoke-virtual {p0, v3}, Landroid/view/View;->setActivated(Z)V
+    invoke-virtual {v1, v3}, Landroid/view/View;->setActivated(Z)V
+
+    if-eqz v3, :meta_off
+    const v7, -0x4f8c
+    goto :meta_apply
+    :meta_off
+    const v7, -0x65655a
+    :meta_apply
+    const-string v6, "dot"
+    invoke-virtual {p0, v6}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
+    move-result-object v6
+    if-eqz v6, :skip_dot
+    if-eqz v2, :dot_on
+    const/16 v4, 0x8
+    goto :dot_vis
+    :dot_on
+    const/4 v4, 0x0
+    :dot_vis
+    invoke-virtual {v6, v4}, Landroid/view/View;->setVisibility(I)V
+    check-cast v6, Landroid/widget/TextView;
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
+    :skip_dot
+    const-string v4, "id"
+    const-string v6, "date"
+    invoke-static {v0, v6, v4}, Lcom/jigox/PickerRow;->id(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v6
+    invoke-virtual {p0, v6}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    move-result-object v6
+    if-eqz v6, :skip_date
+    check-cast v6, Landroid/widget/TextView;
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
+    :skip_date
+    const-string v6, "size"
+    invoke-static {v0, v6, v4}, Lcom/jigox/PickerRow;->id(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v6
+    invoke-virtual {p0, v6}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    move-result-object v6
+    if-eqz v6, :skip_size
+    check-cast v6, Landroid/widget/TextView;
+    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
+    :skip_size
 
     const-string v4, "mark"
     invoke-virtual {p0, v4}, Landroid/view/View;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -600158,6 +600263,50 @@ File: smali/com/jigox/PickerStyle.smali
     return-void
 .end method
 
+.method private static resize(Landroid/view/Window;)V
+    .registers 8
+    invoke-virtual {p0}, Landroid/view/Window;->getContext()Landroid/content/Context;
+    move-result-object v0
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+    move-result-object v0
+    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    move-result-object v0
+    iget v1, v0, Landroid/util/DisplayMetrics;->density:F
+    iget v2, v0, Landroid/util/DisplayMetrics;->widthPixels:I
+    iget v3, v0, Landroid/util/DisplayMetrics;->heightPixels:I
+
+    const/high16 v4, 0x42000000
+    mul-float/2addr v4, v1
+    float-to-int v4, v4
+    sub-int v4, v2, v4
+    const/high16 v5, 0x43b40000
+    mul-float/2addr v5, v1
+    float-to-int v5, v5
+    invoke-static {v4, v5}, Ljava/lang/Math;->min(II)I
+    move-result v4
+
+    int-to-float v5, v3
+    const v6, 0x3f59999a
+    mul-float/2addr v5, v6
+    float-to-int v5, v5
+    const/high16 v6, 0x43f00000
+    mul-float/2addr v6, v1
+    float-to-int v6, v6
+    invoke-static {v5, v6}, Ljava/lang/Math;->min(II)I
+    move-result v5
+
+    invoke-virtual {p0, v4, v5}, Landroid/view/Window;->setLayout(II)V
+    const/16 v4, 0x11
+    invoke-virtual {p0, v4}, Landroid/view/Window;->setGravity(I)V
+    invoke-virtual {p0}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+    move-result-object v4
+    const/4 v5, 0x0
+    iput v5, v4, Landroid/view/WindowManager$LayoutParams;->x:I
+    iput v5, v4, Landroid/view/WindowManager$LayoutParams;->y:I
+    invoke-virtual {p0, v4}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+    return-void
+.end method
+
 .method public run()V
     .registers 6
     iget-object v0, p0, Lcom/jigox/PickerStyle;->a:Landroid/app/AlertDialog;
@@ -600180,6 +600329,7 @@ File: smali/com/jigox/PickerStyle.smali
     invoke-virtual {v2, v1}, Landroid/view/Window;->setBackgroundDrawableResource(I)V
     const/4 v1, 0x2
     invoke-virtual {v2, v1}, Landroid/view/Window;->clearFlags(I)V
+    invoke-static {v2}, Lcom/jigox/PickerStyle;->resize(Landroid/view/Window;)V
     const/4 v1, -0x2
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
     move-result-object v1
